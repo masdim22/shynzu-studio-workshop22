@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Workshop — KarsaGrafis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KG</span>
+        <span>KarsaGrafis</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="jadwal.html" class="active">Jadwal Workshop</a></li>
+        <li><a href="tiket.html">Tiket Saya</a></li>
+        <li><a href="pendaftaran.html" class="nav-cta">Daftar Sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Jadwal &amp; Katalog Workshop</h1>
+        <p>Cari kelas desain grafis berdasarkan topik, tingkat kesulitan, atau nama mentor.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="search">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="searchKeyword">Cari Workshop / Mentor / Lokasi</label>
+            <input type="text" id="searchKeyword" placeholder="Ketik kata kunci, misal: Figma, UMKM, Jakarta...">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filterCategory">Kategori</label>
+            <select id="filterCategory">
+              <option value="all">Semua Kategori</option>
+              <option value="Branding">Branding</option>
+              <option value="UI/UX">UI/UX</option>
+              <option value="Ilustrasi">Ilustrasi</option>
+              <option value="Packaging">Packaging</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filterLevel">Tingkat</label>
+            <select id="filterLevel">
+              <option value="all">Semua Tingkat</option>
+              <option value="Pemula">Pemula</option>
+              <option value="Menengah">Menengah</option>
+              <option value="Lanjutan">Lanjutan</option>
+            </select>
+          </div>
+          <button type="button" id="resetFilterBtn" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <p id="scheduleCount" style="margin-bottom:14px; color:var(--text-muted); font-size:0.92rem;"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Workshop &amp; Mentor</th>
+                <th>Kategori</th>
+                <th>Tingkat</th>
+                <th>Jadwal</th>
+                <th>Harga</th>
+                <th>Kuota</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Silabus (jQuery) -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle" style="color:var(--primary); font-size:1.3rem;">Detail Workshop</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup modal">&times;</button>
+      </div>
+      <p id="modalMeta" style="font-size:0.88rem; color:var(--accent); font-weight:600; margin-bottom:10px;"></p>
+      <p id="modalDesc" style="color:var(--text-muted); margin-bottom:16px;"></p>
+      <h3 style="font-size:1rem; color:var(--primary); margin-bottom:8px;">Materi yang Dipelajari:</h3>
+      <ul id="modalSyllabus" style="padding-left:20px; margin-bottom:22px; display:grid; gap:6px;"></ul>
+      <div style="text-align:right;">
+        <a href="pendaftaran.html" id="modalRegisterLink" class="btn btn-primary">Daftar Kelas Ini</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>&copy; 2026 KarsaGrafis — Aplikasi Manajemen Workshop Desain Grafis.</p>
+      <p>Dibangun dengan HTML5, CSS3, JavaScript &amp; jQuery.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

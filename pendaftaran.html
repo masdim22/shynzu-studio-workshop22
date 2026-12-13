@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran &amp; Pemesanan Tiket — KarsaGrafis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KG</span>
+        <span>KarsaGrafis</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="jadwal.html">Jadwal Workshop</a></li>
+        <li><a href="tiket.html">Tiket Saya</a></li>
+        <li><a href="pendaftaran.html" class="nav-cta active">Daftar Sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Pendaftaran Peserta &amp; Pemesanan Tiket</h1>
+        <p>Lengkapi data peserta dan pilih jenis tiket untuk mendapatkan e-tiket secara instan.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container booking-layout">
+        <div class="form-card">
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="workshopId">Pilih Kelas Workshop *</label>
+                <select id="workshopId" name="workshopId" required></select>
+                <span class="error-msg" id="errWorkshop"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="fullName">Nama Lengkap Peserta *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Contoh: Budi Santoso" required>
+                <span class="error-msg" id="errName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Alamat Email *</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                <span class="error-msg" id="errEmail"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Nomor WhatsApp *</label>
+                <input type="tel" id="phone" name="phone" placeholder="081234567890" required>
+                <span class="error-msg" id="errPhone"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="ticketTier">Kategori Tiket *</label>
+                <select id="ticketTier" name="ticketTier">
+                  <option value="reguler">Reguler (Harga Normal)</option>
+                  <option value="vip">VIP (+40% - Rekaman &amp; Review)</option>
+                  <option value="pelajar">Pelajar/Mahasiswa (Diskon 20%)</option>
+                </select>
+                <span class="error-msg"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="ticketQty">Jumlah Tiket (1–5) *</label>
+                <input type="number" id="ticketQty" name="ticketQty" min="1" max="5" value="1" required>
+                <span class="error-msg" id="errQty"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="promoCode">Kode Promo (Opsional)</label>
+                <div class="promo-row">
+                  <input type="text" id="promoCode" name="promoCode" placeholder="DESAIN10 / EARLYBIRD">
+                  <button type="button" id="applyPromoBtn" class="btn btn-secondary btn-sm">Terapkan</button>
+                </div>
+                <span class="error-msg"></span>
+              </div>
+
+              <div class="form-group full">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="agreeTerms" required>
+                  <span>Saya menyatakan data peserta sudah benar dan bersedia mengikuti tata tertib workshop KarsaGrafis.</span>
+                </label>
+                <span class="error-msg" id="errAgree"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Konfirmasi &amp; Pesan Tiket</button>
+          </form>
+
+          <div id="bookingSuccessBox" style="display:none; text-align:center; padding:24px 8px;">
+            <span class="badge badge-success" style="font-size:0.9rem; margin-bottom:12px;">Pemesanan Berhasil</span>
+            <h2 style="color:var(--primary); margin-bottom:8px;">E-Tiket Anda Telah Terbit!</h2>
+            <p style="color:var(--text-muted); margin-bottom:16px;">Kode Booking: <strong id="successBookingCode" class="ticket-code"></strong></p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <a href="tiket.html" class="btn btn-primary">Lihat di Tiket Saya</a>
+              <a href="pendaftaran.html" class="btn btn-secondary">Pesan Tiket Lain</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="Ringkasan Pemesanan">
+          <h2 style="font-size:1.2rem; color:var(--primary); margin-bottom:14px;">Ringkasan Pembayaran</h2>
+          <div class="summary-line">
+            <span>Workshop</span>
+            <strong id="sumWorkshop" style="text-align:right; max-width:60%;">Belum dipilih</strong>
+          </div>
+          <div class="summary-line">
+            <span>Kategori</span>
+            <strong id="sumTier">Reguler (1x)</strong>
+          </div>
+          <div class="summary-line">
+            <span>Fasilitas</span>
+            <span id="sumBenefit" style="text-align:right; max-width:60%; font-size:0.85rem; color:var(--text-muted);"></span>
+          </div>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="sumSubtotal">Rp 0</span>
+          </div>
+          <div class="summary-line">
+            <span>Diskon Promo</span>
+            <span id="sumDiscount" style="color:var(--success);">- Rp 0</span>
+          </div>
+          <div class="summary-total">
+            <span>Total Bayar</span>
+            <span id="sumTotal">Rp 0</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>&copy; 2026 KarsaGrafis — Aplikasi Manajemen Workshop Desain Grafis.</p>
+      <p>Dibangun dengan HTML5, CSS3, JavaScript &amp; jQuery.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

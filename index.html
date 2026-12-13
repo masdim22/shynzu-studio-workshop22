@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KarsaGrafis — Manajemen Workshop Desain Grafis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KG</span>
+        <span>KarsaGrafis</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="jadwal.html">Jadwal Workshop</a></li>
+        <li><a href="tiket.html">Tiket Saya</a></li>
+        <li><a href="pendaftaran.html" class="nav-cta">Daftar Sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tag">Event &amp; Ticket Management</span>
+          <h1>Workshop Desain Grafis Praktis untuk Karier &amp; Bisnis</h1>
+          <p>Tingkatkan keahlian tipografi, branding UMKM, UI/UX, dan desain kemasan bersama praktisi industri. Kelola pendaftaran peserta, jadwal kelas, dan e-tiket dalam satu platform.</p>
+          <div class="hero-actions">
+            <a href="pendaftaran.html" class="btn btn-primary">Pesan Tiket Workshop</a>
+            <a href="jadwal.html" class="btn btn-outline-light">Lihat Jadwal Lengkap</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Ringkasan Platform">
+          <h2>Ringkasan Kegiatan</h2>
+          <div class="stat-list">
+            <div class="stat-item">
+              <strong id="statTotalWorkshops">5 Kelas</strong>
+              <span>Workshop Aktif</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statTotalBookings">1 Pesanan</strong>
+              <span>Tiket Terdaftar</span>
+            </div>
+            <div class="stat-item">
+              <strong>Hybrid</strong>
+              <span>Offline &amp; Zoom</span>
+            </div>
+            <div class="stat-item">
+              <strong>E-Sertifikat</strong>
+              <span>Resmi &amp; Portofolio</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Workshop Unggulan Bulan Ini</h2>
+            <p>Pilih kelas desain grafis sesuai kebutuhan Anda dan pesan kursi sebelum kuota habis.</p>
+          </div>
+          <a href="jadwal.html" class="btn btn-secondary">Semua Jadwal &rarr;</a>
+        </div>
+        <div class="card-grid" id="featuredWorkshops"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Pertanyaan Umum (FAQ)</h2>
+            <p>Informasi seputar pendaftaran peserta, kategori tiket, dan jadwal pelaksanaan.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Apa saja perbedaan tiket Reguler, VIP, dan Pelajar?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Tiket Reguler mencakup akses penuh kelas dan e-sertifikat. Tiket VIP menambahkan rekaman video kelas serta sesi review portofolio 1-on-1 dengan mentor. Tiket Pelajar memberikan potongan harga 20% dengan menunjukkan kartu pelajar/mahasiswa.
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Apakah tersedia kode promo untuk pemesanan tiket?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Ya, Anda dapat menggunakan kode promo <strong>DESAIN10</strong> (diskon 10%) atau <strong>EARLYBIRD</strong> (diskon 15%) pada halaman formulir pendaftaran peserta.
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Bagaimana cara melihat atau membatalkan tiket yang sudah dipesan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Buka halaman <a href="tiket.html" style="color:var(--accent); font-weight:700;">Tiket Saya</a> untuk melihat kode booking, mencetak e-tiket, atau membatalkan pesanan sehingga kuota kursi otomatis kembali tersedia.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>&copy; 2026 KarsaGrafis — Aplikasi Manajemen Workshop Desain Grafis.</p>
+      <p>Dibangun dengan HTML5, CSS3, JavaScript &amp; jQuery.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

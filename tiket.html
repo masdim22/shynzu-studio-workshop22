@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiket Saya — KarsaGrafis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">KG</span>
+        <span>KarsaGrafis</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="jadwal.html">Jadwal Workshop</a></li>
+        <li><a href="tiket.html" class="active">Tiket Saya</a></li>
+        <li><a href="pendaftaran.html" class="nav-cta">Daftar Sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner no-print">
+      <div class="container">
+        <h1>Tiket Saya</h1>
+        <p>Kelola e-tiket workshop yang telah Anda pesan, cetak bukti pendaftaran, atau batalkan pesanan.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar no-print" style="grid-template-columns: 2fr 1fr;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="ticketSearch">Cari Kode Booking / Nama Peserta / Workshop</label>
+            <input type="text" id="ticketSearch" placeholder="Contoh: KG-2026...">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="ticketStatusFilter">Status Tiket</label>
+            <select id="ticketStatusFilter">
+              <option value="all">Semua Status</option>
+              <option value="Terkonfirmasi">Terkonfirmasi</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ticketsContainer" style="display:grid; gap:18px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>&copy; 2026 KarsaGrafis — Aplikasi Manajemen Workshop Desain Grafis.</p>
+      <p>Dibangun dengan HTML5, CSS3, JavaScript &amp; jQuery.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
